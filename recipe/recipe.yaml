@@ -11,6 +11,8 @@ package:
 source:
   url: https://files.pythonhosted.org/packages/source/p/pyjks/pyjks-${{ version }}.tar.gz
   sha256: 0378cec15fb11b2ed27ba54dad9fd987d48e6f62f49fcff138f5f7a8b312b044
+  patches:
+    - patches/remove-twofish.patch
 
 build:
   number: 0
@@ -27,8 +29,7 @@ requirements:
     - pyasn1
     - pyasn1-modules
     - javaobj-py3
-    - pycryptodome
-    - twofish
+    - pycryptodomex
 
 tests:
   - python:
