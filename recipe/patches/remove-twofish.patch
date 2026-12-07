@@ -1,0 +1,30 @@
+# https://github.com/kurtbrose/pyjks/pull/69
+# Mark twofish as optional as it's not needed for the core functionality
+# of pyjks and is unusable with modern python versions.
+From f2aedd95a18ffb2784a2db333595f744a7292c9c Mon Sep 17 00:00:00 2001
+From: Brandon Lim <blim747@gmail.com>
+Date: Mon, 15 Mar 2021 14:43:42 -0700
+Subject: [PATCH] Enable twofish as an optional dependency
+
+---
+ setup.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/setup.py b/setup.py
+index 3dcdfb3..45f620e 100644
+--- a/setup.py
++++ b/setup.py
+@@ -57,8 +57,10 @@
+     install_requires=['pyasn1>=0.3.5',
+                       'pyasn1_modules',
+                       'javaobj-py3',
+-                      'pycryptodomex',
+-                      'twofish'],
++                      'pycryptodomex'],
++    extras_require={
++      'twofish': ['twofish'],
++    },
+     test_suite="tests.test_jks",
+ )
+ 
+
